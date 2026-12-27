@@ -130,7 +130,7 @@ Para provedores, redirects, migrations e checklist de produção, leia [Configur
 | `pnpm typecheck` | Executa a verificação dos projetos TypeScript. |
 | `pnpm test` | Executa uma vez toda a suíte Vitest. |
 | `pnpm test:watch` | Executa testes em modo de observação. |
-| `pnpm test:e2e` | Executa os testes E2E de navegador com Playwright. |
+| `pnpm test:e2e` | Executa os testes de navegador com Playwright contra o código da worktree atual. |
 | `pnpm data:generate:species` | Gera o catálogo versionado de espécies a partir de uma exportação PokéAPI. |
 | `pnpm data:generate:types` | Gera tipos Pokémon a partir do CSV esperado. |
 | `pnpm data:generate:evolutions` | Gera dados de linhas evolutivas a partir de exportações da PokéAPI. |
@@ -145,6 +145,16 @@ pnpm test
 pnpm test:e2e
 pnpm build
 ```
+
+Por padrão, `pnpm test:e2e` inicia o Vite em `http://127.0.0.1:4173` e encerra o servidor ao terminar. Não precisa de `.env.local`. O servidor escuta apenas em loopback e a execução falha se esse endereço estiver ocupado, sem reutilizar outro servidor. O smoke test precisa de acesso à CDN dos sprites. Instale o Chromium uma vez com `pnpm exec playwright install chromium`.
+
+Para testar um site publicado, defina `PLAYWRIGHT_BASE_URL`; nenhum servidor local será iniciado:
+
+```bash
+PLAYWRIGHT_BASE_URL=https://living-dex-companion.vercel.app pnpm test:e2e
+```
+
+No PowerShell, use `$env:PLAYWRIGHT_BASE_URL='https://living-dex-companion.vercel.app'`, execute `pnpm test:e2e` e remova a variável ao terminar com `Remove-Item Env:PLAYWRIGHT_BASE_URL`.
 
 ## Estrutura do projeto
 
