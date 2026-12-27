@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('production smoke test loads the app and a Pokémon sprite', async ({ page }) => {
+test('smoke test loads the app and a Pokémon sprite', async ({ page }) => {
   const failedSpriteRequests: string[] = [];
   page.on('requestfailed', request => {
     const isExpectedReloadCancellation = request.failure()?.errorText === 'net::ERR_ABORTED';

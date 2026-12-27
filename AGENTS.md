@@ -17,7 +17,7 @@ pnpm build
 
 Run lint, typecheck, test, and build before opening a PR.
 
-`pnpm test:e2e` targets the **production site** by default, so a passing run says nothing about local changes. To test a worktree, start its dev server and set `PLAYWRIGHT_BASE_URL` to the URL that Vite prints.
+`pnpm test:e2e` starts Vite from the current checkout at `http://127.0.0.1:4173`, runs the tests, and stops the server. It needs no `.env.local` and fails if that address is occupied; it never reuses an existing server. Sprites still require CDN access. To test a deployed site, set `PLAYWRIGHT_BASE_URL` to its URL; Playwright then starts no local server. For example, in PowerShell: `$env:PLAYWRIGHT_BASE_URL='https://living-dex-companion.vercel.app'; pnpm test:e2e`. Remove the override afterward with `Remove-Item Env:PLAYWRIGHT_BASE_URL`.
 
 ## Branches and pull requests
 
