@@ -1,0 +1,3 @@
+# Git-ignored local files that each new worktree receives from the main checkout.
+# Optional: only needed for authentication and cloud features.
+.env.local

@@ -101,6 +101,8 @@ O Vite informa a URL local, normalmente `http://localhost:5173`.
 
 A aplicação funciona sem variáveis do Supabase. Nesse modo, todos os recursos principais continuam usando IndexedDB.
 
+Em uma worktree criada só com `git worktree add`, copie o `.env.local` da pasta principal, se você o usa, e rode `pnpm install --frozen-lockfile`.
+
 ## Variáveis de ambiente
 
 Copie o arquivo de exemplo quando precisar do login e da nuvem:
