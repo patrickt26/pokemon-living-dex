@@ -101,6 +101,8 @@ Vite prints the local development URL, normally `http://localhost:5173`.
 
 The application works locally without Supabase variables. In that mode, all core collection features continue to use IndexedDB.
 
+In a worktree created only with `git worktree add`, copy `.env.local` from the main checkout, if you use it, and run `pnpm install --frozen-lockfile`.
+
 ## Environment variables
 
 Copy the example file when cloud authentication is required:
